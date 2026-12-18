@@ -1,0 +1,6 @@
+*.assets
+*.assets.*
+*.zip
+*.exe
+*.dll
+*.log

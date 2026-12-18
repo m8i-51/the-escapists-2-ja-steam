@@ -1,0 +1,38 @@
+﻿The Escapists 2 日本語化：友達向けの初回手順
+対象：WindowsのSteam版、ビルド27474932。Python不要。
+
+1. 配布ZIPを「すべて展開」する
+この配布ZIPを右クリック →「すべて展開」。開いた普通のフォルダーに Apply.cmd と TE2-JA.ps1 が並んでいることを確認します。
+ZIPを開いた画面から直接 Apply.cmd を押さないでください。Temp を含む場所の TE2-JA.ps1 が見つからないと言われたら、展開したフォルダーからやり直します。
+
+2. 今回のスクリプトだけブロックを解除する
+展開した TE2-JA.ps1 を右クリック →「プロパティ」→「全般」。信頼できる送信元から受け取ったファイルで、下に「許可する」または「ブロックの解除」がある場合はチェックして「OK」。欄がなければこの操作は不要です。
+「デジタル署名されていません」と出たときもここを確認してください。解除欄がない、または解除後も同じエラーなら、PC全体のPowerShell設定は変更せず、PCの管理者に確認してください。
+
+3. 元パッチのZIPをそのまま置く
+下の配布元を開き、Assets から Resourse_Win.zip をダウンロード：
+https://github.com/hatosableSAN/TheEscapist2_JALocalizedFiles/releases/tag/MajorUpdate
+Resourse_Win.zip は展開しません。そのまま Apply.cmd と同じフォルダーに置きます。中身をSteamのゲームフォルダーへ手作業でコピーしないでください。
+
+4. ゲームを閉じて Apply.cmd を実行する
+Steamから起動している The Escapists 2 を終了して、展開したフォルダーの Apply.cmd をダブルクリックします。
+
+5. 「Paste the game folder」と出たら場所を貼る
+この表示はエラーではなく、ゲームのインストール先を聞いています。出なければ次へ。
+Steamライブラリで The Escapists 2 を右クリック →「管理」→「ローカルファイルを閲覧」。開いたエクスプローラーで Ctrl+L → Ctrl+C。黒い画面に貼り付けて Enter。
+貼るのは TheEscapists2.exe が入っているフォルダーです。TheEscapists2_Data や ZIP の場所ではありません。
+「Paste the path to Resourse_Win.zip」と聞かれた場合は、手順3のZIPファイルそのものを指定してください。
+
+6. 確認に y と答え、Steamから起動
+「Apply Japanese and back up the original? [y/N]」と出たら y → Enter。「Installed.」が出たら完了。Steamから普通に起動します。日本語にならなければ、ゲーム内の表示言語を English にしてください。この移植版は英語枠を日本語に置き換えます。
+「Japanese patch already installed.」は既に適用済みの意味です。
+
+■ 元に戻す
+ゲームを閉じて Restore.cmd を実行し、確認に y。初回適用時に作ったバックアップから戻します。バックアップが見つからなければ、Steamの「プロパティ → インストール済みファイル → ゲームファイルの整合性を確認」で純正状態に戻せます。他の改変ファイルも戻る場合があります。
+
+■ ここで止めるエラー
+Unsupported Steam build：対応ビルドは27474932だけ。無理に上書きしないでください。
+Unexpected original：旧パッチなどで元ファイルが違います。必要に応じてSteamで整合性確認をしてから再実行してください。
+Wrong ZIP：上の配布元の Resourse_Win.zip か、ファイル名だけでなく中身も確認してください。
+
+配布物は適用・復元用スクリプト、コピー位置の表、この説明書だけです。ゲーム素材・翻訳本文は含みません。メインメニューの日本語表示を確認済みですが、全ステージ・オンラインは未確認です。未翻訳の文も残ります。
