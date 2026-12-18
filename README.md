@@ -25,11 +25,30 @@
 | 表示 | 対応 |
 | --- | --- |
 | `Temp` 内の `TE2-JA.ps1` が見つからない | 手順2。ZIP内ではなく展開したフォルダーから実行。 |
-| `デジタル署名されていません` | 手順4。解除欄がない、または解除後も同じなら、設定を緩めずPCの管理者に確認。 |
+| `デジタル署名されていません` | 手順4。解除欄がなければ、直下の手順を参照。 |
 | `Paste the game folder` | エラーではありません。手順5で指定。 |
 | `Unexpected original. Verify integrity in Steam before trying again.` | 手順1でSteam原本に戻してから、`Apply.cmd` だけを再実行。 |
 | `Wrong ZIP` | 元配布先の Assets → `Resourse_Win.zip` を確認。 |
 | `Unsupported Steam build` | 非対応のビルドです。ファイルを強制的に上書きしないでください。 |
+
+### 「デジタル署名されていません」かつ、プロパティに解除欄がない場合
+
+1. 展開済みの `TE2-JA.ps1` があるフォルダーをエクスプローラーで開きます。アドレスバーをクリックし、`powershell` と入力して Enter。管理者として起動する必要はありません。
+2. 開いた **Windows PowerShell** で、次を実行します。
+
+   ```powershell
+   Get-Item -LiteralPath '.\TE2-JA.ps1' -Stream Zone.Identifier
+   ```
+
+3. **`Zone.Identifier` が表示された場合だけ**、このリリースから取得したファイルだと確認したうえで、同じ画面でこの1ファイルだけ解除します。
+
+   ```powershell
+   Unblock-File -LiteralPath '.\TE2-JA.ps1'
+   ```
+
+4. `Apply.cmd` を再実行します。**`Zone.Identifier` がない、または解除後も同じエラーなら**、`Get-ExecutionPolicy -List` で状態を確認します。会社や学校の管理ポリシーがある場合は管理者へ。PC全体の実行ポリシー変更や回避は不要です。
+
+参考：[Microsoft Learn: Unblock-File](https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/unblock-file?view=powershell-5.1)
 
 ## 元に戻す
 
